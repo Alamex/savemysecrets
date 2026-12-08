@@ -333,7 +333,7 @@ async function claude(env, system, messages, maxTokens = 600) {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-    body: JSON.stringify({ model: env.CLAUDE_MODEL || 'claude-sonnet-4-5', max_tokens: maxTokens, system, messages }),
+    body: JSON.stringify({ model: env.CLAUDE_MODEL || 'claude-sonnet-5-5', max_tokens: maxTokens, system, messages }),
   });
   if (!r.ok) throw new Error(`Claude API ${r.status}: ${await r.text()}`);
   const d = await r.json();
